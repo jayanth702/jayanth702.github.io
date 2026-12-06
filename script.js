@@ -1,19 +1,20 @@
 
-/* =========================================
-   JAYANTH PORTFOLIO — PERSONAL SETTINGS
-========================================= */
+/* ==========================================
+   JAYANTH PORTFOLIO - PERSONAL DETAILS
+========================================== */
 
 const portfolioEmail = "mummidijay19@gmail.com";
 
 const portfolioLinkedIn =
   "https://www.linkedin.com/in/mummidi-jayanth-0aa156295/";
 
-const portfolioGitHub = "https://github.com/jayanth702";
+const portfolioGitHub =
+  "https://github.com/jayanth702";
 
 
-/* =========================================
-   CURRENT YEAR
-========================================= */
+/* ==========================================
+   UPDATE COPYRIGHT YEAR
+========================================== */
 
 const yearElement = document.getElementById("year");
 
@@ -22,69 +23,74 @@ if (yearElement) {
 }
 
 
-/* =========================================
+/* ==========================================
    EMAIL CONTACT
-========================================= */
+========================================== */
 
 const emailLink = document.getElementById("emailLink");
 
 if (emailLink) {
-  if (portfolioEmail.trim()) {
-    emailLink.href = `mailto:${portfolioEmail.trim()}`;
-    emailLink.textContent = portfolioEmail.trim();
-  } else {
-    emailLink.href = portfolioGitHub;
-    emailLink.textContent = "Contact me";
-  }
+  emailLink.href = `mailto:${portfolioEmail}`;
+  emailLink.textContent = portfolioEmail;
 }
 
 
-/* =========================================
-   LINKEDIN PROFILE
-========================================= */
+/* ==========================================
+   LINKEDIN BUTTONS
+   Fixes incorrect relative LinkedIn URLs
+========================================== */
 
-if (portfolioLinkedIn.trim()) {
-  const linkedinButtons = document.querySelectorAll(
-    'a[href="https://www.linkedin.com/"]'
-  );
+document.querySelectorAll("a").forEach((link) => {
+  const linkText = link.textContent.toLowerCase().trim();
 
-  linkedinButtons.forEach((link) => {
-    link.href = portfolioLinkedIn.trim();
+  const isLinkedIn =
+    linkText.includes("linkedin") ||
+    link.href.includes("linkedin.com") ||
+    link.getAttribute("href")?.includes("linkedin.com");
+
+  if (isLinkedIn) {
+    link.href = portfolioLinkedIn;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-  });
-}
+  }
+});
 
 
-/* =========================================
-   GITHUB PROFILE
-========================================= */
+/* ==========================================
+   GITHUB BUTTONS
+========================================== */
 
-if (portfolioGitHub.trim()) {
-  const githubButtons = document.querySelectorAll(
-    'a[href="https://github.com/jayanth702"]'
-  );
+document.querySelectorAll("a").forEach((link) => {
+  const linkText = link.textContent.toLowerCase().trim();
 
-  githubButtons.forEach((link) => {
+  const isGitHub =
+    linkText.includes("github") ||
+    link.href.includes("github.com");
+
+  if (isGitHub) {
     link.href = portfolioGitHub;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-  });
-}
+  }
+});
 
 
-/* =========================================
+/* ==========================================
    MOBILE NAVIGATION
-========================================= */
+========================================== */
 
 const menuToggle = document.getElementById("menuToggle");
+
 const navLinks = document.getElementById("navLinks");
 
 if (menuToggle && navLinks) {
   menuToggle.addEventListener("click", () => {
     const isOpen = navLinks.classList.toggle("open");
 
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute(
+      "aria-expanded",
+      String(isOpen)
+    );
 
     menuToggle.setAttribute(
       "aria-label",
@@ -98,9 +104,15 @@ if (menuToggle && navLinks) {
     link.addEventListener("click", () => {
       navLinks.classList.remove("open");
 
-      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute(
+        "aria-expanded",
+        "false"
+      );
 
-      menuToggle.setAttribute("aria-label", "Open navigation");
+      menuToggle.setAttribute(
+        "aria-label",
+        "Open navigation"
+      );
 
       menuToggle.textContent = "☰";
     });
