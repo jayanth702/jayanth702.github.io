@@ -1,6 +1,6 @@
 // Personalize your portfolio by editing the values below.
-const portfolioEmail = ""; // Add your email address between the quotes.
-const portfolioLinkedIn = ""; // Optional: paste your LinkedIn profile URL.
+const portfolioEmail = "mummidijay19@gmail.com"; // Add your email address between the quotes.
+const portfolioLinkedIn = "www.linkedin.com/in/mummidi-jayanth-0aa156295"; // Optional: paste your LinkedIn profile URL.
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
