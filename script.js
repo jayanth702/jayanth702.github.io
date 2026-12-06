@@ -1,6 +1,6 @@
 // Personalize your portfolio by editing the values below.
-const portfolioEmail = "mummidijay19@gmail.com"; // Add your email address between the quotes.
-const portfolioLinkedIn = "www.linkedin.com/in/mummidi-jayanth-0aa156295"; // Optional: paste your LinkedIn profile URL.
+const portfolioEmail = "mummidijay19@gmail.com";
+const portfolioLinkedIn = "https://www.linkedin.com/in/mummidi-jayanth-0aa156295/";
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
@@ -10,7 +10,7 @@ if (portfolioEmail.trim()) {
   emailLink.textContent = portfolioEmail.trim();
 } else {
   emailLink.href = "https://github.com/jayanth702";
-  emailLink.textContent = "Add your email in script.js";
+  emailLink.textContent = "mummidijay19@gmail.com";
   emailLink.addEventListener("click", (event) => {
     event.preventDefault();
     alert("Open script.js and add your email address to portfolioEmail.");
@@ -18,7 +18,7 @@ if (portfolioEmail.trim()) {
 }
 
 if (portfolioLinkedIn.trim()) {
-  document.querySelectorAll('a[href="https://www.linkedin.com/"]').forEach((link) => {
+  document.querySelectorAll('a[href="https://www.linkedin.com/in/mummidi-jayanth-0aa156295/"]').forEach((link) => {
     link.href = portfolioLinkedIn.trim();
   });
 }
